@@ -3,14 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="refresh" content="0; url=index-dark.html">
-<title>個人名片</title>
+<title>kevin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body{background:#0a0a0a;color:#f0f0f0;font-family:Inter,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;text-align:center;font-size:.9rem}
-a{color:#a78bfa}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+:root{--bg:#0a0a0a;--card-bg:#141414;--card-border:#1e1e1e;--text-primary:#f0f0f0;--text-secondary:#888;--text-muted:#555;--accent:#a78bfa;--radius:16px;--radius-sm:10px}
+.page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem 1.5rem;background:var(--bg)}
+.container{width:100%;max-width:420px;display:flex;flex-direction:column;gap:1.25rem}
+.card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);padding:1.75rem 1.75rem 1.5rem;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.profile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.45rem}
+.profile-avatar-placeholder{width:88px;height:88px;border-radius:50%;background:var(--card-border);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--text-muted)}
+.profile-name{font-size:1.35rem;font-weight:600;color:var(--text-primary);letter-spacing:-.02em}
+.profile-bio{font-size:.875rem;color:var(--text-secondary);line-height:1.55;max-width:300px}
+.links{display:flex;flex-direction:column;gap:.6rem}
+.link-row{display:flex;align-items:center;padding:.85rem 1rem;background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius-sm);transition:all .2s ease}
+.link-row:hover{background:var(--card-border);border-color:var(--accent);transform:translateX(4px)}
+.link-row svg{width:20px;height:20px;flex-shrink:0;color:var(--text-secondary);transition:color .2s}
+.link-row:hover svg{color:var(--accent)}
+.link-row .label{flex:1;margin-left:.85rem;font-size:.9rem;font-weight:500;color:var(--text-primary)}
+.link-row .arrow{font-size:.85rem;color:var(--text-muted);transition:transform .2s}
+.link-row:hover .arrow{transform:translateX(3px);color:var(--accent)}
+.footer{text-align:center;font-size:.75rem;color:var(--text-muted);padding:.5rem 0 0}
+@media(max-width:480px){.page{padding:1.25rem 1rem}.card{padding:1.5rem 1.25rem 1.25rem}.profile-avatar-placeholder{width:76px;height:76px}.profile-name{font-size:1.2rem}}
 </style>
 </head>
 <body>
-<p>正在載入… 若未跳轉，<a href="index-dark.html">點這裡</a></p>
+<div class="page">
+  <div class="container">
+
+    <!-- ── 大頭貼 + 自我介紹（佔滿整欄） ── -->
+    <!-- 換照片：把 placeholder 換成 <img class="profile-avatar" src="你的照片.jpg"> -->
+    <div class="bento-card card">
+      <div class="profile">
+        <div class="profile-avatar-placeholder">👤</div>
+        <div class="profile-name">kevin</div>
+        <div class="profile-bio">kevin 的生活紀錄</div>
+      </div>
+    </div>
+
+    <!-- ── YouTube ── 改 href ── -->
+    <a class="link-row" href="https://www.youtube.com/@kevinCh-md4yo" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+      <span class="label">YouTube</span>
+    </a>
+
+    <!-- ── Instagram ── -->
+    <a class="link-row" href="https://www.instagram.com/yuchen42/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      <span class="label">Instagram</span>
+    </a>
+
+    <!-- ── Facebook ── -->
+    <a class="link-row" href="https://www.facebook.com/xiao.yu.chen.647581" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      <span class="label">Facebook</span>
+    </a>
+
+    <!-- ── Twitch ── -->
+    <a class="link-row" href="https://www.twitch.tv/kevinx0619" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2H3v16h5v4l4-4h5l4-4V2zm-10 9V7m5 4V7"/></svg>
+      <span class="label">Twitch</span>
+    </a>
+
+    <!-- ── Discord ── -->
+    <a class="link-row" href="https://discord.com/users/kevinx0619" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/><path d="M16 12a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/><path d="M18.36 6.64a9.06 9.06 0 0 0-4.22-1.47l-.42.95a8.1 8.1 0 0 1 3.33 1.45c-2.27-1.14-4.93-1.47-7.05-.95-.1.03-.2.05-.3.08a8.76 8.76 0 0 0-2.29 1.05A9.29 9.29 0 0 0 5.64 6.64a9.06 9.06 0 0 0-4.22 1.47C-.42 11.74.15 15.48.15 16.35c0 .06.01.12.02.18a8.7 8.7 0 0 0 3.64 2.88l.33-.36.26-.47-.17-.04a4.39 4.39 0 0 1-1.57-.78c.48.31 1.01.53 1.57.78a8.52 8.52 0 0 0 2.77 1.3c1.07.25 2.19.33 3.3.26 1.11.07 2.23-.01 3.3-.26a8.52 8.52 0 0 0 2.77-1.3c.56-.25 1.09-.47 1.57-.78-.5.36-1.05.6-1.57.78l.26.47.33.36a8.7 8.7 0 0 0 3.64-2.88c.01-.06.02-.12.02-.18 0-.87.57-4.61-2.82-8.24z"/><path d="M6.57 13.34a1.5 1.5 0 0 0 1.36.86 1.5 1.5 0 0 0 1.36-.86"/><path d="M14.93 13.34a1.5 1.5 0 0 0 1.36.86 1.5 1.5 0 0 0 1.36-.86"/></svg>
+      <span class="label">Discord</span>
+    </a>
+    <!-- X (Twitter) -->
+    <a class="link-row" href="https://x.com/kevingg76062718" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4l-16 16"/></svg>
+      <span class="label">X (Twitter)</span>
+    </a>
+
+      </div>
+    </div>
+    <div class="footer">© 2026 kevin</div>
+  </div>
+</div>
 </body>
 </html>
