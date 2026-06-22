@@ -19,7 +19,11 @@ img{display:block;max-width:100%}
 .card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);padding:1.75rem 1.75rem 1.5rem;transition:transform .25s ease,box-shadow .25s ease}
 .card:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.35)}
 .profile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.45rem}
-.profile-avatar-placeholder{width:88px;height:88px;border-radius:50%;background:var(--card-border);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:var(--text-muted)}
+.profile-avatar {
+  width: 88px; height: 88px; border-radius: 50%;
+  object-fit: cover; border: 2px solid var(--accent);
+  margin-bottom: .25rem;
+}
 .profile-name{font-size:1.35rem;font-weight:600;color:var(--text-primary);letter-spacing:-.02em}
 .profile-bio{font-size:.875rem;color:var(--text-secondary);line-height:1.55;max-width:300px}
 .links{display:flex;flex-direction:column;gap:.6rem}
@@ -32,9 +36,33 @@ img{display:block;max-width:100%}
 .link-row:hover .arrow{transform:translateX(3px);color:var(--accent)}
 .footer{text-align:center;font-size:.75rem;color:var(--text-muted);padding:.5rem 0 0}
 @media(max-width:480px){.page{padding:1.25rem 1rem}.card{padding:1.5rem 1.25rem 1.25rem}.profile-avatar-placeholder{width:76px;height:76px}.profile-name{font-size:1.2rem}}
+
+.theme-toggle {
+  position: fixed; top: 1rem; right: 1rem; z-index: 100;
+  width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg); color: var(--text-primary);
+  cursor: pointer; display: flex; align-items: center;
+  justify-content: center; font-size: 1.2rem; transition: all .2s;
+}
+.theme-toggle:hover {
+  border-color: var(--accent); transform: scale(1.05);
+}
+
+/* Light theme */
+[data-theme="light"] {
+  --bg: #ffffff;
+  --card-bg: #f5f5f7;
+  --card-border: #e0e0e0;
+  --text-primary: #1d1d1f;
+  --text-secondary: #86868b;
+  --text-muted: #aeaeb2;
+  --accent: #a78bfa;
+}
 </style>
 </head>
 <body>
+<button class="theme-toggle" onclick="toggleTheme()" aria-label="切換主題" id="themeBtn">☀️</button>
 <div class="page">
   <div class="container">
 
@@ -42,7 +70,7 @@ img{display:block;max-width:100%}
     <!-- 換照片：把 placeholder 換成 <img class="profile-avatar" src="你的照片.jpg"> -->
     <div class="bento-card card">
       <div class="profile">
-        <div class="profile-avatar-placeholder">👤</div>
+        <img class="profile-avatar" src="avatar.png" alt="kevin">
         <div class="profile-name">kevin</div>
         <div class="profile-bio">kevin 的生活紀錄</div>
       </div>
@@ -72,11 +100,12 @@ img{display:block;max-width:100%}
       <span class="label">Twitch</span>
     </a>
 
-    <!-- ── Discord ── -->
-    <a class="link-row" href="https://discord.com/users/kevinx0619" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/><path d="M16 12a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/><path d="M18.36 6.64a9.06 9.06 0 0 0-4.22-1.47l-.42.95a8.1 8.1 0 0 1 3.33 1.45c-2.27-1.14-4.93-1.47-7.05-.95-.1.03-.2.05-.3.08a8.76 8.76 0 0 0-2.29 1.05A9.29 9.29 0 0 0 5.64 6.64a9.06 9.06 0 0 0-4.22 1.47C-.42 11.74.15 15.48.15 16.35c0 .06.01.12.02.18a8.7 8.7 0 0 0 3.64 2.88l.33-.36.26-.47-.17-.04a4.39 4.39 0 0 1-1.57-.78c.48.31 1.01.53 1.57.78a8.52 8.52 0 0 0 2.77 1.3c1.07.25 2.19.33 3.3.26 1.11.07 2.23-.01 3.3-.26a8.52 8.52 0 0 0 2.77-1.3c.56-.25 1.09-.47 1.57-.78-.5.36-1.05.6-1.57.78l.26.47.33.36a8.7 8.7 0 0 0 3.64-2.88c.01-.06.02-.12.02-.18 0-.87.57-4.61-2.82-8.24z"/><path d="M6.57 13.34a1.5 1.5 0 0 0 1.36.86 1.5 1.5 0 0 0 1.36-.86"/><path d="M14.93 13.34a1.5 1.5 0 0 0 1.36.86 1.5 1.5 0 0 0 1.36-.86"/></svg>
-      <span class="label">Discord</span>
-    </a>
+        <!-- Spotify -->
+        <a class="link-row" href="https://open.spotify.com/user/39c8wno3x5p9srykgcyc7jh6u" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.59 14.24c-.2.33-.62.44-.95.24-2.6-1.58-5.87-1.94-9.73-1.06-.38.08-.74-.16-.82-.54s.16-.74.54-.82c4.2-.96 7.78-.56 10.66 1.22.33.2.44.62.24.95l.06.01zm1.27-2.68c-.25.41-.78.55-1.19.3-2.98-1.83-7.53-2.36-11.07-1.29-.46.14-.94-.12-1.08-.58s.12-.94.58-1.08c4.04-1.2 9.05-.62 12.46 1.49.41.25.55.78.3 1.19v-.03zm.11-2.79c-3.58-2.13-9.48-2.32-12.9-1.28-.56.17-1.14-.16-1.31-.72s.16-1.14.72-1.31c3.92-1.18 10.4-.96 14.45 1.44.5.3.68.94.38 1.44-.3.5-.94.68-1.44.38l.1-.01z"/></svg>
+          <span class="label">Spotify</span>
+          <span class="arrow">→</span>
+        </a>
     <!-- X (Twitter) -->
     <a class="link-row" href="https://x.com/kevingg76062718" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4l-16 16"/></svg>
@@ -88,5 +117,30 @@ img{display:block;max-width:100%}
     <div class="footer">© 2026 kevin</div>
   </div>
 </div>
+
+<script>
+(function() {
+  var saved = localStorage.getItem("theme");
+  if (saved) {
+    document.documentElement.setAttribute("data-theme", saved);
+    document.getElementById("themeBtn").textContent = saved === "light" ? "🌙" : "☀️";
+  }
+})();
+function toggleTheme() {
+  var html = document.documentElement;
+  var current = html.getAttribute("data-theme");
+  var next = current === "light" ? undefined : "light";
+  if (next) {
+    html.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    document.getElementById("themeBtn").textContent = "🌙";
+  } else {
+    html.removeAttribute("data-theme");
+    localStorage.removeItem("theme");
+    document.getElementById("themeBtn").textContent = "☀️";
+  }
+}
+</script>
+
 </body>
 </html>
